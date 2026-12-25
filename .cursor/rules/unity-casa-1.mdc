@@ -1,0 +1,23 @@
+---
+description: "Contexto y reglas locales del proyecto Unity 6 URP Casa 1 (El Tejar, Ibarra)"
+alwaysApply: true
+---
+
+# Casa 1 · Unity 6.3 LTS URP (`unity-casa-1`)
+
+Versión: **Unity `6000.3.31f1`** · Escena: `Assets/Scenes/Casa1Showcase.unity` · Repo: `https://github.com/ralvarez19/unity-casa-1-el-tejar.git` (`main`).
+
+## Componentes
+
+- `Assets/Scripts/`: `Core/Casa1Config.cs`, `Casa1AppController.cs`, `Casa1Palette.cs`, `Camera/Casa1CameraRig.cs`, `Lighting/Casa1SolarSystem.cs`, `Systems/Casa1ModelController.cs`, `Casa1MepBuilder.cs`, `Casa1TourDirector.cs`, `UI/Casa1HudController.cs`.
+- `Assets/UI/`: `Casa1HUD.uxml`, `Casa1HUD.uss`, `Casa1Theme.tss`.
+- `Assets/Settings/`: `PC_RPAsset.asset`, `PC_Renderer.asset`, `Mobile_RPAsset.asset`, `Mobile_Renderer.asset`, `Casa1VolumeProfile.asset`, `Build Profiles/WebGL.asset`.
+- `AgentScripts/`: `Casa1AssetSetup.Run`, `SetupScene.BuildAll`, `ScorecardProbe`.
+
+## Reglas críticas
+
+- Nunca escribir archivos `.md` ni notas dentro de `Assets/`.
+- Mantener antepecho frontal `≤ 0,20 m`, `ShowCommercialPrices = false`, `Telefono = ""`, porcelanato frontal, lateral derecho negro, pérgola de terraza, área picnic/BBQ trasera y árboles traseros en `(9.6, 14.6)` / `(10.9, 17.2)`.
+- En `C:\Users\Marcelo\.gemini\antigravity\brain\870fdb5d-b5b6-492c-9b8c-b5feac984b87\scratch\export_casa1_fbx.py`, todos los `src.replace(...)` van **antes** de `exec(...)`.
+- Cerrar Unity Editor (`unity close`) antes de compilar el perfil `Assets\Settings\Build Profiles\WebGL.asset`.
+- No hacer `git push` sin confirmación ni versionar `Library/`, `Temp/`, `AgentScripts/`, `Assets/Captures/`, `Screenshots/` o `Builds/`.
