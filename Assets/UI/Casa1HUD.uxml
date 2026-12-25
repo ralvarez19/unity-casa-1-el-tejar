@@ -103,7 +103,7 @@
                         <ui:Button name="CamSala" text="Entrar a la sala" class="btn" />
                         <ui:Button name="CamCocina" text="Cocina y comedor" class="btn" />
                         <ui:Button name="CamMaster" text="Dormitorio máster" class="btn" />
-                        <ui:Button name="CamPatio" text="Patio / Exterior" class="btn" />
+                        <ui:Button name="CamPatio" text="Patio / Picnic" class="btn" />
                         <ui:Button name="CamTerraza" text="Terraza" class="btn" />
                         <ui:Button name="CamGeneral" text="Vista general" class="btn btn-active" />
                     </ui:VisualElement>

@@ -161,8 +161,16 @@ namespace Casa1
             {
                 layer = LayerId.Fachada;
                 float yc = r.bounds.center.y;
-                levelOrder = yc > 5.4f ? 3 : yc > 2.75f ? 2 : objName.Contains("lindero") || objName.Contains("reja") || objName.Contains("pilar") || objName.Contains("murete") ? 0 : 1;
-                stage = objName.Contains("lindero") || objName.Contains("reja") || objName.Contains("pilar") || objName.Contains("murete") || objName.Contains("lama") ? 6 : 5;
+                if (objName.Contains("picnic"))
+                {
+                    levelOrder = 1;
+                    stage = 5;
+                }
+                else
+                {
+                    levelOrder = yc > 5.4f ? 3 : yc > 2.75f ? 2 : objName.Contains("lindero") || objName.Contains("reja") || objName.Contains("pilar") || objName.Contains("murete") ? 0 : 1;
+                    stage = objName.Contains("lindero") || objName.Contains("reja") || objName.Contains("pilar") || objName.Contains("murete") || objName.Contains("lama") ? 6 : 5;
+                }
             }
             else if (path.Contains("08_mobiliario_pb"))
             {
