@@ -1,0 +1,195 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="Casa1HUD.uss" />
+    <ui:VisualElement name="HudRoot" class="hud-root" picking-mode="Ignore">
+        <ui:VisualElement name="SafeArea" class="safe-area" picking-mode="Ignore">
+
+            <!-- Fila superior -->
+            <ui:VisualElement class="top-row" picking-mode="Ignore">
+                <ui:VisualElement name="BrandCard" class="glass-card brand-card" picking-mode="Position">
+                    <ui:VisualElement class="brand-header" picking-mode="Ignore">
+                        <ui:Label name="BrandTitle" text="Casa 1 · El Tejar, Ibarra" class="brand-title" />
+                        <ui:Label name="ModeBadge" text="Proyección 3D · Unity URP" class="badge badge-blue" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="metrics-row" picking-mode="Ignore">
+                        <ui:Label text="Construcción: 171,69 m²" class="metric-text" />
+                        <ui:Label text="Terreno: 288,55 m²" class="metric-text" />
+                        <ui:Label text="4 dorm. · 3 baños y medio" class="metric-text" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="actions-row" picking-mode="Ignore">
+                        <ui:Button name="BtnTour" text="Tour guiado automático" class="btn btn-primary" />
+                        <ui:Button name="BtnWalk" text="Caminar dentro" class="btn" />
+                        <ui:Button name="BtnHowToGet" text="Cómo llegar" class="btn" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement class="top-right-stack" picking-mode="Ignore">
+                    <ui:Button name="BtnExitXrayTop" text="Rayos X activo · Salir" class="btn btn-active hidden" />
+                    <ui:Label name="NavStatusPill" text="Vista: Órbita 3D (arrastra para girar)" class="status-pill" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- Banner del tour guiado -->
+            <ui:VisualElement name="TourBanner" class="tour-banner hidden" picking-mode="Position">
+                <ui:VisualElement class="panel-row" picking-mode="Ignore">
+                    <ui:Label name="TourBadge" text="Tour guiado · Paso 1 de 6" class="badge" />
+                    <ui:Label name="TourStateLabel" text="En curso" class="helper-note" />
+                </ui:VisualElement>
+                <ui:Label name="TourTitle" text="Fachada principal y accesos" class="tour-title" />
+                <ui:Label name="TourSubtitle" text="Volúmenes contemporáneos y balcón frontal." class="tour-sub" />
+                <ui:VisualElement class="actions-row" picking-mode="Ignore">
+                    <ui:Button name="BtnTourPause" text="Pausar" class="btn" />
+                    <ui:Button name="BtnTourExit" text="Salir del tour" class="btn" />
+                    <ui:Button name="BtnTourRepeat" text="Repetir recorrido" class="btn btn-primary hidden" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- Controles táctiles para caminar (visibles solo en móvil o cuando se activan) -->
+            <ui:VisualElement name="WalkTouchPad" class="walk-pad hidden" picking-mode="Position">
+                <ui:Label text="Caminar (WASD / Táctil)" class="helper-note" />
+                <ui:VisualElement class="actions-row" picking-mode="Ignore">
+                    <ui:Button name="BtnWalkFwd" text="▲" class="btn" />
+                    <ui:Button name="BtnWalkBack" text="▼" class="btn" />
+                    <ui:Button name="BtnWalkLeft" text="◀" class="btn" />
+                    <ui:Button name="BtnWalkRight" text="▶" class="btn" />
+                    <ui:Button name="BtnWalkUp" text="Subir planta" class="btn" />
+                    <ui:Button name="BtnWalkDown" text="Bajar planta" class="btn" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- Panel inferior con exactamente 6 pestañas -->
+            <ui:VisualElement name="BottomDock" class="bottom-dock" picking-mode="Position">
+
+                <!-- Contenido dinámico según pestaña activa -->
+                <ui:VisualElement name="TabBodyConstruccion" class="tab-body">
+                    <ui:VisualElement class="panel-row">
+                        <ui:VisualElement class="slider-row">
+                            <ui:Button name="BtnPlayBuild" text="Reproducir obra" class="btn btn-primary" />
+                            <ui:Slider name="SliderBuild" low-value="0" high-value="100" value="100" class="custom-slider" />
+                            <ui:Label name="LabelBuildPct" text="100 %" class="readout" />
+                        </ui:VisualElement>
+                        <ui:Button name="BtnBuildTour" text="Ver recorrido" class="btn" />
+                    </ui:VisualElement>
+                    <ui:Label name="LabelBuildStage" text="Simulación · Jardinería y mobiliario: Cerramiento, losetas y mobiliario completo." class="helper-note" />
+                </ui:VisualElement>
+
+                <ui:VisualElement name="TabBodyCapas" class="tab-body hidden">
+                    <ui:VisualElement class="panel-row">
+                        <ui:VisualElement name="LayersGroup" class="actions-row" style="margin-top: 0;">
+                            <ui:Button name="LayerEntorno" text="Entorno" class="btn btn-active" />
+                            <ui:Button name="LayerJardineria" text="Jardinería" class="btn btn-active" />
+                            <ui:Button name="LayerFachada" text="Fachada" class="btn btn-active" />
+                            <ui:Button name="LayerMobiliario" text="Mobiliario" class="btn btn-active" />
+                            <ui:Button name="LayerMuros" text="Muros y acabados" class="btn btn-active" />
+                            <ui:Button name="LayerEstructura" text="Estructura" class="btn btn-active" />
+                            <ui:Button name="LayerCimentacion" text="Cimentación" class="btn btn-active" />
+                            <ui:Button name="LayerInstalaciones" text="Instalaciones" class="btn" />
+                        </ui:VisualElement>
+                        <ui:Button name="BtnResetLayers" text="Restaurar" class="btn" />
+                    </ui:VisualElement>
+                    <ui:Label text="Los 8 toggles se combinan con el avance constructivo y el filtro de planta." class="helper-note" />
+                </ui:VisualElement>
+
+                <ui:VisualElement name="TabBodyPlantas" class="tab-body hidden">
+                    <ui:VisualElement class="panel-row">
+                        <ui:VisualElement class="actions-row" style="margin-top: 0;">
+                            <ui:Button name="FloorCompleta" text="Casa completa" class="btn btn-primary" />
+                            <ui:Button name="FloorCubierta" text="Cubierta" class="btn" />
+                            <ui:Button name="FloorPA" text="Planta Alta" class="btn" />
+                            <ui:Button name="FloorPB" text="Planta Baja" class="btn" />
+                        </ui:VisualElement>
+                        <ui:Label text="PB +0,20 m · PA +2,90 m (lámina +2,70 m) · Cubierta +5,60 m" class="helper-note" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="actions-row">
+                        <ui:Button name="CamSala" text="Entrar a la sala" class="btn" />
+                        <ui:Button name="CamCocina" text="Cocina y comedor" class="btn" />
+                        <ui:Button name="CamMaster" text="Dormitorio máster" class="btn" />
+                        <ui:Button name="CamPatio" text="Patio / Exterior" class="btn" />
+                        <ui:Button name="CamTerraza" text="Terraza" class="btn" />
+                        <ui:Button name="CamGeneral" text="Vista general" class="btn btn-active" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement name="TabBodyInstalaciones" class="tab-body hidden">
+                    <ui:VisualElement class="panel-row">
+                        <ui:VisualElement class="actions-row" style="margin-top: 0;">
+                            <ui:Button name="MepTodas" text="Todas" class="btn btn-active" />
+                            <ui:Button name="MepAguaFria" text="Agua fría" class="btn" />
+                            <ui:Button name="MepAguaCaliente" text="Agua caliente (Esq.)" class="btn" />
+                            <ui:Button name="MepDesague" text="Desagüe" class="btn" />
+                            <ui:Button name="MepElectricidad" text="Electricidad" class="btn" />
+                            <ui:Button name="MepDatos" text="Datos / Internet (Esq.)" class="btn" />
+                        </ui:VisualElement>
+                        <ui:Button name="BtnToggleXray" text="Activar rayos X" class="btn btn-primary" />
+                    </ui:VisualElement>
+                    <ui:Label name="LabelMepInfo" text="Modo rayos X: muros y estructura semitransparentes en azul. Agua caliente y datos mostrados como Esquemático." class="helper-note" />
+                </ui:VisualElement>
+
+                <ui:VisualElement name="TabBodyAsoleamiento" class="tab-body hidden">
+                    <ui:VisualElement class="panel-row">
+                        <ui:VisualElement class="slider-row">
+                            <ui:Label text="Hora Ibarra:" class="helper-note" />
+                            <ui:Slider name="SliderSolarHour" low-value="6" high-value="20.5" value="10.5" class="custom-slider" />
+                            <ui:Label name="LabelSolarHour" text="10:30" class="readout" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="actions-row" style="margin-top: 0;">
+                            <ui:Button name="DateMar21" text="21 marzo" class="btn btn-primary" />
+                            <ui:Button name="DateJun21" text="21 junio" class="btn" />
+                            <ui:Button name="DateDic21" text="21 diciembre" class="btn" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="panel-row">
+                        <ui:Label name="LabelSolarAngles" text="Elevación: 65,0° · Azimut: 90° · America/Guayaquil (Referencial)" class="helper-note" />
+                        <ui:VisualElement class="slider-row" style="max-width: 260px;">
+                            <ui:Label text="Norte:" class="helper-note" />
+                            <ui:Slider name="SliderNorthAzimuth" low-value="-180" high-value="180" value="0" class="custom-slider" />
+                            <ui:Label name="LabelNorthAzimuth" text="0°" class="readout" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement name="TabBodyCortes" class="tab-body hidden">
+                    <ui:VisualElement class="panel-row">
+                        <ui:VisualElement class="actions-row" style="margin-top: 0;">
+                            <ui:Button name="ClipNone" text="Sin corte" class="btn btn-primary" />
+                            <ui:Button name="ClipLongitudinal" text="Longitudinal" class="btn" />
+                            <ui:Button name="ClipTransversal" text="Transversal" class="btn" />
+                            <ui:Button name="ClipHorizontal" text="Horizontal" class="btn" />
+                        </ui:VisualElement>
+                        <ui:VisualElement name="ClipSliderRow" class="slider-row hidden">
+                            <ui:Label text="Posición:" class="helper-note" />
+                            <ui:Slider name="SliderClipOffset" low-value="-10" high-value="10" value="3.4" class="custom-slider" />
+                            <ui:Label name="LabelClipOffset" text="3,40 m" class="readout" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:Label text="Corte arquitectónico compatible con rayos X y aislamiento de plantas." class="helper-note" />
+                </ui:VisualElement>
+
+                <!-- Barra fija de exactamente 6 pestañas -->
+                <ui:VisualElement class="tabs-bar">
+                    <ui:Button name="TabConstruccion" text="Construcción" class="tab-btn tab-btn-active" />
+                    <ui:Button name="TabCapas" text="Capas" class="tab-btn" />
+                    <ui:Button name="TabPlantas" text="Plantas" class="tab-btn" />
+                    <ui:Button name="TabInstalaciones" text="Instalaciones" class="tab-btn" />
+                    <ui:Button name="TabAsoleamiento" text="Asoleamiento" class="tab-btn" />
+                    <ui:Button name="TabCortes" text="Cortes" class="tab-btn" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- Modal Cómo llegar -->
+            <ui:VisualElement name="HowToGetModal" class="modal-backdrop hidden" picking-mode="Position">
+                <ui:VisualElement class="modal-card" picking-mode="Position">
+                    <ui:VisualElement class="panel-row">
+                        <ui:Label text="Cómo llegar · Casa 1, El Tejar (Ibarra)" class="brand-title" />
+                        <ui:Button name="BtnCloseHowToGet" text="Cerrar" class="btn" />
+                    </ui:VisualElement>
+                    <ui:Label text="• Punto de salida: Polideportivo de Los Ceibos&#10;• Tramo común: Av. Río Aguarico&#10;• Bifurcación: Dos accesos alternos cerca de vía Santa Rosa del Tejar&#10;• Destino: Casa 1 (Obra) ubicada poco antes de El Alpargate de los Tejares (referencia separada del pin de obra)." class="tour-sub" />
+                    <ui:VisualElement class="actions-row">
+                        <ui:Button name="BtnOpenStartPin" text="Abrir Pin Polideportivo (Maps)" class="btn" />
+                        <ui:Button name="BtnOpenSitePin" text="Abrir Pin de la Obra (Maps)" class="btn btn-primary" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
